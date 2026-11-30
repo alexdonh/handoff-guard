@@ -13,6 +13,9 @@ targets:
     platform: macOS
     sources:
       - path: HandoffGuard
+      # Shipped inside the signed bundle so installed copies can always uninstall themselves.
+      - path: scripts/uninstall.sh
+        buildPhase: resources
     settings:
       base:
         PRODUCT_NAME: HandoffGuard
