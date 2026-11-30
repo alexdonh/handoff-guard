@@ -1,19 +1,24 @@
 #!/bin/zsh
-# Archive → Developer ID export → notarize + staple the app → DMG → sign, notarize, staple the DMG.
-# Output: build/release/HandoffGuard-<version>.dmg
+# Archive → Developer ID export → notarize + staple the app → DMG → sign, notarize, staple the DMG
+# → Sparkle appcast. Output: build/release/updates/{HandoffGuard-<version>.dmg, appcast.xml}.
 #
 # Used by .github/workflows/release.yml; runs locally too. Environment:
 #   TEAM_ID           Apple team ID; a "Developer ID Application" identity must be in a keychain.
 #   NOTARY_KEY_PATH, NOTARY_KEY_ID, NOTARY_ISSUER
 #                     App Store Connect API key (CI). Unset: keychain profile $NOTARY_PROFILE
 #                     (default handoffguard-notary, from `xcrun notarytool store-credentials`).
+#   SPARKLE_KEY_FILE  EdDSA private key exported with `generate_keys --account handoffguard -x`.
+#                     Unset: the login keychain, account handoffguard.
+#   RELEASE_NOTES     Optional Markdown file, embedded in the appcast item.
+#   GITHUB_REPO       owner/name for download URLs (default alexdonh/handoff-guard).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 : "${TEAM_ID:?set TEAM_ID to your Apple team ID}"
+REPO=${GITHUB_REPO:-alexdonh/handoff-guard}
 OUT=build/release
 APP="$OUT/HandoffGuard.app"
-rm -rf "$OUT" && mkdir -p "$OUT/dmg"
+rm -rf "$OUT" && mkdir -p "$OUT/updates" "$OUT/dmg"
 
 notarize() {
   # --wait can return 0 for a rejected submission; the stapler call after it fails instead.
@@ -40,15 +45,22 @@ cat > "$OUT/export.plist" <<PLIST
 PLIST
 xcodebuild -exportArchive -archivePath "$OUT/HandoffGuard.xcarchive" -exportOptionsPlist "$OUT/export.plist" -exportPath "$OUT"
 
-VERSION=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Contents/Info.plist")
-echo "==> notarize app $VERSION"
+plist() { /usr/libexec/PlistBuddy -c "Print $1" "$APP/Contents/Info.plist"; }
+VERSION=$(plist CFBundleShortVersionString)
+# A placeholder key ships an app that can never update; refuse to build one.
+if [[ "$(plist SUPublicEDKey)" == REPLACE* ]]; then
+  echo "error: SU_PUBLIC_ED_KEY in Config/Base.xcconfig is still a placeholder" >&2
+  exit 1
+fi
+
+echo "==> notarize app $VERSION ($(plist CFBundleVersion))"
 ditto -c -k --keepParent "$APP" "$OUT/notarize.zip"
 notarize "$OUT/notarize.zip"
 xcrun stapler staple "$APP"
 
 echo "==> dmg"
 IDENTITY=$(codesign -dvv "$APP" 2>&1 | sed -n 's/^Authority=\(Developer ID Application:.*\)$/\1/p')
-DMG="$OUT/HandoffGuard-$VERSION.dmg"
+DMG="$OUT/updates/HandoffGuard-$VERSION.dmg"
 ditto "$APP" "$OUT/dmg/HandoffGuard.app"
 ln -s /Applications "$OUT/dmg/Applications"
 # Window layout from scripts/dmg/layout.sh, once it has been run; it finds the background by volume name.
@@ -63,4 +75,13 @@ notarize "$DMG"
 xcrun stapler staple "$DMG"
 spctl -a -t open --context context:primary-signature -v "$DMG"
 
-echo "Built $DMG"
+echo "==> appcast"
+[[ -n "${RELEASE_NOTES:-}" ]] && cp "$RELEASE_NOTES" "${DMG%.dmg}.md"
+SPARKLE_BIN=$(find build/dd/SourcePackages/artifacts -type d -path '*Sparkle/bin' | head -1)
+KEY_ARGS=(--account handoffguard)
+[[ -n "${SPARKLE_KEY_FILE:-}" ]] && KEY_ARGS=(--ed-key-file "$SPARKLE_KEY_FILE")
+"$SPARKLE_BIN/generate_appcast" $KEY_ARGS --embed-release-notes \
+  --download-url-prefix "https://github.com/$REPO/releases/download/v$VERSION/" \
+  --link "https://github.com/$REPO" "$OUT/updates"
+
+echo "Built $DMG and $OUT/updates/appcast.xml"
