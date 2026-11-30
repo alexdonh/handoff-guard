@@ -1,0 +1,28 @@
+# Privacy Policy
+
+_Last updated: November 30, 2026_
+
+HandoffGuard makes no network requests. It has no account, analytics, telemetry, crash reporting, ads, update checks or cloud service.
+
+## What it changes
+
+Only for the user it runs as, and only while that user is in the background:
+
+- `ActivityAdvertisingAllowed` and `ActivityReceivingAllowed` in the per-host `com.apple.coreservices.useractivityd` preferences, the same values the Allow Handoff toggle in System Settings writes. They're put back when the user returns to the screen.
+- It restarts that user's own `useractivityd` and `sharingd` processes (and `rapportd` on Repair).
+- **Turn On Clipboard Sharing**, only when you choose it, sets `ClipboardSharingEnabled` to true.
+
+## What it stores
+
+`UserDefaults`, domain `com.handoffguard.agent`, in each user's own preferences:
+
+| Setting | What it is |
+| --- | --- |
+| State | Whether this user's Handoff is currently turned off by HandoffGuard |
+| Snapshot | This user's two Handoff values from before HandoffGuard turned them off |
+| Paused | Whether you chose Pause Protection |
+| Icon hidden | Whether you hid the menu bar icon |
+
+## Logs
+
+State changes and errors go to the unified log under `com.handoffguard.agent`. They contain no personal data beyond what macOS adds to every log entry.
