@@ -3,6 +3,7 @@ import AppKit
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let guardian = Guardian(prefs: HandoffPrefs(), services: ServiceControl(), store: StateStore())
     private var monitor: SessionMonitor?
+    private var statusMenu: StatusMenu?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         guard ensureSingleInstance() else { return }
@@ -13,6 +14,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         monitor = SessionMonitor { [weak self] in self?.reconcile() }
         reconcile()
+        statusMenu = StatusMenu(guardian: guardian)
+    }
+
+    /// Opening the app again from Finder brings a hidden icon back.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        statusMenu?.show()
+        return false
     }
 
     func reconcile() {
@@ -20,6 +28,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let action = guardian.reconcile(onConsole: SessionMonitor.isOnConsole) else { return }
         let ms = (ContinuousClock.now - start) / .milliseconds(1)
         Log.session.info("\(String(describing: action), privacy: .public) in \(ms, format: .fixed(precision: 1)) ms")
+        statusMenu?.refresh()
         checkServicesCameBack()
     }
 
