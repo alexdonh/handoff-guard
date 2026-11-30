@@ -7,11 +7,13 @@ final class StatusMenu: NSObject, NSMenuDelegate {
     }
 
     private let guardian: Guardian
+    private let updater: UpdaterController
     private let defaults = UserDefaults.standard
     private var item: NSStatusItem?
 
-    init(guardian: Guardian) {
+    init(guardian: Guardian, updater: UpdaterController) {
         self.guardian = guardian
+        self.updater = updater
         super.init()
         if !defaults.bool(forKey: StateStore.Key.iconHidden) { show() }
     }
@@ -81,6 +83,9 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         menu.addItem(item(String(localized: "Hide Menu Bar Icon"), #selector(hideIcon)))
         menu.addItem(.separator())
         menu.addItem(item(String(localized: "About HandoffGuard"), #selector(about)))
+        let update = item(String(localized: "Check for Updates…"), #selector(checkForUpdates))
+        update.isEnabled = updater.isConfigured
+        menu.addItem(update)
         menu.addItem(item(String(localized: "Uninstall HandoffGuard…"), #selector(uninstall)))
         menu.addItem(item(String(localized: "Quit for This Session"), #selector(quit), symbol: "power"))
     }
@@ -119,7 +124,18 @@ final class StatusMenu: NSObject, NSMenuDelegate {
 
     @objc private func about() {
         NSApp.activate(ignoringOtherApps: true)
-        NSApp.orderFrontStandardAboutPanel(nil)
+        var options: [NSApplication.AboutPanelOptionKey: Any] = [:]
+        if let url = Bundle.main.url(forResource: "Acknowledgements", withExtension: "txt"),
+           let text = try? String(contentsOf: url, encoding: .utf8) {
+            options[.credits] = NSAttributedString(string: text, attributes: [.font: NSFont.systemFont(ofSize: 10),
+                                                                             .foregroundColor: NSColor.secondaryLabelColor])
+        }
+        NSApp.orderFrontStandardAboutPanel(options: options)
+    }
+
+    @objc private func checkForUpdates() {
+        NSApp.activate(ignoringOtherApps: true)
+        updater.checkForUpdates()
     }
 
     @objc private func uninstall() { Setup.confirmUninstall() }

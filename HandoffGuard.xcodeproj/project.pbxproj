@@ -6,12 +6,26 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		13C28832D15710B577ABE739 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 4C797B989FB8527953E4B5A6 /* Sparkle */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		286A0A93F93FFAF21F0D66EF /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 		7927AACB48FE4D16EC98FB97 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		847B1E918E1E7682C9B7D70A /* HandoffGuard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HandoffGuard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		92C4FF78930C5D4C8980DA1E /* HandoffGuardTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HandoffGuardTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		B1D7046615E248927D863AF3 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 2FB8564F38302B92E2EAD7BA /* HandoffGuard */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		5EC6F3E1F8857C936B3160D1 /* HandoffGuardTests */ = {
@@ -34,6 +48,9 @@
 		};
 		FADBFD2DCD8CAA3B12D41235 /* HandoffGuard */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				B1D7046615E248927D863AF3 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
 			explicitFileTypes = {
 			};
 			explicitFolders = (
@@ -42,6 +59,17 @@
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		88F3B4E880B7B2ED52B93A9A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				13C28832D15710B577ABE739 /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		1B8D644E381D95F4A37BF3DA /* Products */ = {
@@ -82,6 +110,7 @@
 			buildPhases = (
 				0EA7E34AEC16DBFB5EFADEA8 /* Sources */,
 				A42544025F63EFEA6EF71091 /* Resources */,
+				88F3B4E880B7B2ED52B93A9A /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -92,6 +121,7 @@
 			);
 			name = HandoffGuard;
 			packageProductDependencies = (
+				4C797B989FB8527953E4B5A6 /* Sparkle */,
 			);
 			productName = HandoffGuard;
 			productReference = 847B1E918E1E7682C9B7D70A /* HandoffGuard.app */;
@@ -147,6 +177,9 @@
 			);
 			mainGroup = 2FE7425CCF562990E63C52BF;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				829AA7A03A491508A3B1D53F /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 1B8D644E381D95F4A37BF3DA /* Products */;
 			projectDirPath = "";
@@ -199,10 +232,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HandoffGuard/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = HandoffGuard;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Alex Do";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(HANDOFFGUARD_BUNDLE_ID)";
 				PRODUCT_NAME = HandoffGuard;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -251,10 +286,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HandoffGuard/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = HandoffGuard;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Alex Do";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(HANDOFFGUARD_BUNDLE_ID)";
 				PRODUCT_NAME = HandoffGuard;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -292,6 +329,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		829AA7A03A491508A3B1D53F /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.10.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4C797B989FB8527953E4B5A6 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 829AA7A03A491508A3B1D53F /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 849E371573B2386001EF0BAB /* Project object */;
 }

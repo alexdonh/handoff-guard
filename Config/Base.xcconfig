@@ -5,6 +5,10 @@
 // Never change the bundle ID: the LaunchAgent label, its saved state and the log subsystem use it.
 
 HANDOFFGUARD_BUNDLE_ID = io.github.alexdonh.handoffguard
+// Baked into every build: installed copies update from the latest GitHub release.
+SU_FEED_URL = https:/$()/github.com/alexdonh/handoff-guard/releases/latest/download/appcast.xml
+// Public half of `generate_keys --account handoffguard`. A placeholder disables updates.
+SU_PUBLIC_ED_KEY = REPLACE_WITH_SPARKLE_PUBLIC_KEY
 
 MARKETING_VERSION = 0.1.0
 CURRENT_PROJECT_VERSION = 1

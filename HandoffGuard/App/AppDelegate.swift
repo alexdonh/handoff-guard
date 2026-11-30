@@ -4,6 +4,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let guardian = Guardian(prefs: HandoffPrefs(), services: ServiceControl(), store: StateStore())
     private var monitor: SessionMonitor?
     private var statusMenu: StatusMenu?
+    private var updater: UpdaterController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         guard ensureSingleInstance() else { return }
@@ -20,7 +21,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         monitor = SessionMonitor { [weak self] in self?.reconcile() }
         reconcile()
-        statusMenu = StatusMenu(guardian: guardian)
+        let updater = UpdaterController()
+        self.updater = updater
+        statusMenu = StatusMenu(guardian: guardian, updater: updater)
     }
 
     /// Opening the app again from Finder brings a hidden icon back.
