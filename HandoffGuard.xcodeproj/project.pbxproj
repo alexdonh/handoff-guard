@@ -1,0 +1,297 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXFileReference section */
+		286A0A93F93FFAF21F0D66EF /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		7927AACB48FE4D16EC98FB97 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		847B1E918E1E7682C9B7D70A /* HandoffGuard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HandoffGuard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		92C4FF78930C5D4C8980DA1E /* HandoffGuardTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HandoffGuardTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		5EC6F3E1F8857C936B3160D1 /* HandoffGuardTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = HandoffGuardTests;
+			sourceTree = "<group>";
+		};
+		E7DDAD314173EC99DC42F5AC /* HandoffGuard/Core */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = HandoffGuard/Core;
+			sourceTree = "<group>";
+		};
+		FADBFD2DCD8CAA3B12D41235 /* HandoffGuard */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = HandoffGuard;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXGroup section */
+		1B8D644E381D95F4A37BF3DA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				847B1E918E1E7682C9B7D70A /* HandoffGuard.app */,
+				92C4FF78930C5D4C8980DA1E /* HandoffGuardTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2FE7425CCF562990E63C52BF = {
+			isa = PBXGroup;
+			children = (
+				31DDB4E9DB02CEF81DF9E708 /* Config */,
+				FADBFD2DCD8CAA3B12D41235 /* HandoffGuard */,
+				E7DDAD314173EC99DC42F5AC /* HandoffGuard/Core */,
+				5EC6F3E1F8857C936B3160D1 /* HandoffGuardTests */,
+				1B8D644E381D95F4A37BF3DA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		31DDB4E9DB02CEF81DF9E708 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				7927AACB48FE4D16EC98FB97 /* Debug.xcconfig */,
+				286A0A93F93FFAF21F0D66EF /* Release.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2FB8564F38302B92E2EAD7BA /* HandoffGuard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 94228D90DFC2B746D3997536 /* Build configuration list for PBXNativeTarget "HandoffGuard" */;
+			buildPhases = (
+				0EA7E34AEC16DBFB5EFADEA8 /* Sources */,
+				A42544025F63EFEA6EF71091 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				FADBFD2DCD8CAA3B12D41235 /* HandoffGuard */,
+			);
+			name = HandoffGuard;
+			packageProductDependencies = (
+			);
+			productName = HandoffGuard;
+			productReference = 847B1E918E1E7682C9B7D70A /* HandoffGuard.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AFA6867F5DBDC3145DD7812E /* HandoffGuardTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5AAE9C795922833DD5D99021 /* Build configuration list for PBXNativeTarget "HandoffGuardTests" */;
+			buildPhases = (
+				F1F11F6F86EF175E14344688 /* Sources */,
+				14233547DA1CBBC3662D37DA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				E7DDAD314173EC99DC42F5AC /* HandoffGuard/Core */,
+				5EC6F3E1F8857C936B3160D1 /* HandoffGuardTests */,
+			);
+			name = HandoffGuardTests;
+			packageProductDependencies = (
+			);
+			productName = HandoffGuardTests;
+			productReference = 92C4FF78930C5D4C8980DA1E /* HandoffGuardTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		849E371573B2386001EF0BAB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					2FB8564F38302B92E2EAD7BA = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					AFA6867F5DBDC3145DD7812E = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 348C3A93C52E253DEBF13533 /* Build configuration list for PBXProject "HandoffGuard" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2FE7425CCF562990E63C52BF;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 1B8D644E381D95F4A37BF3DA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2FB8564F38302B92E2EAD7BA /* HandoffGuard */,
+				AFA6867F5DBDC3145DD7812E /* HandoffGuardTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		14233547DA1CBBC3662D37DA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A42544025F63EFEA6EF71091 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0EA7E34AEC16DBFB5EFADEA8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1F11F6F86EF175E14344688 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		09D4E605C103B209F252DE87 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = HandoffGuard;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Alex Do";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(HANDOFFGUARD_BUNDLE_ID)";
+				PRODUCT_NAME = HandoffGuard;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Release;
+		};
+		12C216DE2CA822F59FBD3A83 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(HANDOFFGUARD_BUNDLE_ID).tests";
+				PRODUCT_NAME = HandoffGuardTests;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Debug;
+		};
+		C8E88A777484840F01E43884 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 286A0A93F93FFAF21F0D66EF /* Release.xcconfig */;
+			buildSettings = {
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		D148009DA187572F4B391BB6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(HANDOFFGUARD_BUNDLE_ID).tests";
+				PRODUCT_NAME = HandoffGuardTests;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Release;
+		};
+		E51528E225E61194674AC8DF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7927AACB48FE4D16EC98FB97 /* Debug.xcconfig */;
+			buildSettings = {
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		E6D13F90380794F6B3CC01C8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = HandoffGuard;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Alex Do";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(HANDOFFGUARD_BUNDLE_ID)";
+				PRODUCT_NAME = HandoffGuard;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		348C3A93C52E253DEBF13533 /* Build configuration list for PBXProject "HandoffGuard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E51528E225E61194674AC8DF /* Debug */,
+				C8E88A777484840F01E43884 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5AAE9C795922833DD5D99021 /* Build configuration list for PBXNativeTarget "HandoffGuardTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				12C216DE2CA822F59FBD3A83 /* Debug */,
+				D148009DA187572F4B391BB6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		94228D90DFC2B746D3997536 /* Build configuration list for PBXNativeTarget "HandoffGuard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E6D13F90380794F6B3CC01C8 /* Debug */,
+				09D4E605C103B209F252DE87 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 849E371573B2386001EF0BAB /* Project object */;
+}
