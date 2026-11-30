@@ -26,5 +26,3 @@ jobs:
           xcode-version: latest-stable
       - name: Test
         run: xcodebuild -scheme HandoffGuard -destination 'platform=macOS' -derivedDataPath build/dd test
-      - name: Build the pkg
-        run: scripts/build-pkg.sh
