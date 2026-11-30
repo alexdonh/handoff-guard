@@ -14,12 +14,15 @@ Requires macOS 14 Sonoma or later.
 
 ## Install
 
-1. Download `HandoffGuard-<version>.pkg` from the [latest release](https://github.com/alexdonh/handoff-guard/releases/latest).
-2. Open it and enter an admin password once.
+1. Download `HandoffGuard-<version>.dmg` from the [latest release](https://github.com/alexdonh/handoff-guard/releases/latest).
+2. Open it and drag **HandoffGuard** to **Applications**.
+3. Open HandoffGuard, press **Set Up** and enter an admin password once.
 
-That covers every user on the Mac, now and in the future. It starts right away in sessions that are already logged in, so nobody has to log out. macOS shows a "Background Items Added" notification; leave HandoffGuard turned on in System Settings › General › Login Items & Extensions.
+That covers every user on the Mac, now and in the future: setup installs a LaunchAgent that starts HandoffGuard in every user's session, including sessions already logged in, so nobody has to log out. macOS shows a "Background Items Added" notification; leave HandoffGuard turned on in System Settings › General › Login Items & Extensions.
 
-The pkg and the app are signed with Developer ID and notarized by Apple.
+The app is signed with Developer ID and notarized by Apple.
+
+To update, replace the app in Applications. The new version starts at each user's next login.
 
 ## Menu
 
@@ -29,6 +32,7 @@ A small icon in the menu bar:
 - **Turn On Clipboard Sharing** shows up only if Universal Clipboard has been switched off behind your back (`ClipboardSharingEnabled = 0`).
 - **Pause Protection** puts your Handoff setting back and stops HandoffGuard for your user until you resume.
 - **Hide Menu Bar Icon**. Open HandoffGuard from Applications to bring it back.
+- **Uninstall HandoffGuard…** (see below).
 - **Quit for This Session**. It starts again at your next login.
 
 The icon shows a warning when HandoffGuard can't act: Handoff is managed by your organization's profile, the Handoff settings look different on this macOS, or clipboard sharing is off.
@@ -37,11 +41,13 @@ Your own choice always wins. If you turned Handoff off, it stays off.
 
 ## Uninstall
 
+Choose **Uninstall HandoffGuard…** in the menu and enter an admin password, or run:
+
 ```sh
 sudo bash /Applications/HandoffGuard.app/Contents/Resources/uninstall.sh
 ```
 
-It puts every user's Handoff setting back first, including users who aren't logged in, then removes the app and the LaunchAgent. No reboot needed.
+Either way, it puts every user's Handoff setting back first, including users who aren't logged in, then removes the app and the LaunchAgent. No reboot needed.
 
 ## Known limits
 
@@ -53,7 +59,7 @@ It puts every user's Handoff setting back first, including users who aren't logg
 
 ## How it works
 
-One small AppKit agent, started in every GUI session by a global LaunchAgent (`/Library/LaunchAgents/io.github.alexdonh.handoffguard.plist`). It listens for `NSWorkspace` session notifications and checks whether its session is on the console. When it moves to the background, it writes `ActivityAdvertisingAllowed` and `ActivityReceivingAllowed` to `false` in the per-host `com.apple.coreservices.useractivityd` domain (what the System Settings toggle writes) and sends SIGTERM to that user's `useractivityd` and `sharingd`, which launchd relaunches. Its state is saved before anything changes, so a crash or reboot can't lose your setting.
+One small AppKit agent, started in every GUI session by a global LaunchAgent (`/Library/LaunchAgents/io.github.alexdonh.handoffguard.plist`, installed by first-run setup). It listens for `NSWorkspace` session notifications and checks whether its session is on the console. When it moves to the background, it writes `ActivityAdvertisingAllowed` and `ActivityReceivingAllowed` to `false` in the per-host `com.apple.coreservices.useractivityd` domain (what the System Settings toggle writes) and sends SIGTERM to that user's `useractivityd` and `sharingd`, which launchd relaunches. Its state is saved before anything changes, so a crash or reboot can't lose your setting.
 
 `HandoffGuard --status` prints the current state as JSON. Logs: `log stream --predicate 'subsystem == "io.github.alexdonh.handoffguard"'`.
 
@@ -63,8 +69,8 @@ One small AppKit agent, started in every GUI session by a global LaunchAgent (`/
 brew install xcodegen
 xcodegen generate
 xcodebuild -scheme HandoffGuard test -destination 'platform=macOS'
-scripts/install-dev.sh            # build an ad-hoc signed pkg and install it
-sudo bash scripts/uninstall.sh
+scripts/install-dev.sh            # build into /Applications and set up (or restart the agents)
+sudo bash HandoffGuard/Resources/uninstall.sh
 ```
 
 Requires Xcode 26 or later. See [TESTING.md](TESTING.md) for the manual test checklist.
@@ -73,7 +79,7 @@ Requires Xcode 26 or later. See [TESTING.md](TESTING.md) for the manual test che
 
 ```sh
 scripts/release.sh 1.0.0          # bump version + build number, write CHANGELOG entry, commit, tag
-git push origin main v1.0.0       # CI builds, signs, notarizes and publishes the pkg
+git push origin main v1.0.0       # CI builds, notarizes and publishes the DMG
 ```
 
 Release notes come from the `## Unreleased` section of `CHANGELOG.md` if there is one. Otherwise they're generated from `feat:`/`fix:`/`perf:` commits since the last tag. `.github/workflows/release.yml` lists the secrets it needs. A manual run of that workflow is a dry run.

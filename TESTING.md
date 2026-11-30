@@ -40,8 +40,8 @@ Checked on macOS 27.2 (2026-11-30): both keys present and `1`, `ClipboardSharing
 | [ ] | T8 | Lock screen, sleep, wake, plug in a display | No state changes, nothing logged above debug |
 | [ ] | T9 | Performance after 1 h idle, per session (table below) | Every limit met |
 | [ ] | T10 | 20 switches over a working day, then normal Handoff use | No Handoff or clipboard failures caused by multiple users |
-| [ ] | T11 | Uninstall with A on screen, B logged in yielded, C logged out yielded | All three users have their pre-install keys; app and LaunchAgent gone; no reboot |
-| [ ] | T12 | Install the pkg with A and B already logged in | Both agents running without anyone logging out; B yielded within seconds |
+| [ ] | T11 | Uninstall from A's menu with A on screen, B logged in yielded, C logged out yielded | All three users have their pre-install keys; app, LaunchAgent and `io.github.alexdonh.handoffguard` defaults gone; no reboot |
+| [ ] | T12 | With A and B already logged in, A drags the app from the DMG and runs setup | Both agents running without anyone logging out; B yielded within seconds; only one HandoffGuard per session |
 
 T11, logged-out user C: if CFPreferences doesn't persist the restore without a session, fall back to `/usr/libexec/PlistBuddy` as C on `~/Library/Preferences/ByHost/com.apple.coreservices.useractivityd.<HardwareUUID>.plist`, using the saved snapshot.
 
