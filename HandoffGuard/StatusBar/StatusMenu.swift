@@ -81,6 +81,7 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         menu.addItem(item(String(localized: "Hide Menu Bar Icon"), #selector(hideIcon)))
         menu.addItem(.separator())
         menu.addItem(item(String(localized: "About HandoffGuard"), #selector(about)))
+        menu.addItem(item(String(localized: "Uninstall HandoffGuard…"), #selector(uninstall)))
         menu.addItem(item(String(localized: "Quit for This Session"), #selector(quit), symbol: "power"))
     }
 
@@ -120,6 +121,8 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         NSApp.activate(ignoringOtherApps: true)
         NSApp.orderFrontStandardAboutPanel(nil)
     }
+
+    @objc private func uninstall() { Setup.confirmUninstall() }
 
     /// A clean exit: launchd doesn't relaunch it until the next login.
     @objc private func quit() { NSApp.terminate(nil) }

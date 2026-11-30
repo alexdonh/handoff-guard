@@ -1,5 +1,6 @@
 #!/bin/bash
-# Remove HandoffGuard. Every user's Handoff setting is restored before anything is removed.
+# Removes HandoffGuard. Every user's Handoff setting is put back before anything is removed.
+# Run as root by the menu's Uninstall item, or by hand:
 #
 #   sudo bash /Applications/HandoffGuard.app/Contents/Resources/uninstall.sh
 set -u
@@ -9,13 +10,13 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 APP=/Applications/HandoffGuard.app/Contents/MacOS/HandoffGuard
 LABEL=io.github.alexdonh.handoffguard
+GUI_UIDS=$(ps -axo uid=,comm= | awk '$2 ~ /loginwindow$/ && $1 != 0 {print $1}' | sort -u)
 
 if [ -x "$APP" ]; then
-  # 1. Logged-in users: restore inside their own GUI session, then stop the agent.
-  for uid in $(ps -axo uid=,comm= | awk '$2 ~ /loginwindow$/ && $1 != 0 {print $1}' | sort -u); do
+  # 1. Logged-in users: restore inside their own GUI session. Paused, so a running agent leaves it alone.
+  for uid in $GUI_UIDS; do
     echo "==> restore uid $uid"
     launchctl asuser "$uid" sudo -u "#$uid" "$APP" --restore-and-exit >/dev/null
-    launchctl bootout gui/"$uid"/$LABEL 2>/dev/null
   done
   # 2. Users not logged in but possibly left yielded (for example after a reboot).
   for home in /Users/*; do
@@ -26,8 +27,15 @@ if [ -x "$APP" ]; then
   done
 fi
 
-# 3. Remove files.
+# 3. Remove files, then stop the agents. Last, because stopping may end the app that started this.
 rm -f /Library/LaunchAgents/$LABEL.plist
 rm -rf /Applications/HandoffGuard.app
-pkgutil --forget io.github.alexdonh.handoffguard.pkg >/dev/null 2>&1
+for uid in $GUI_UIDS; do
+  launchctl bootout gui/"$uid"/$LABEL 2>/dev/null
+  launchctl asuser "$uid" sudo -u "#$uid" defaults delete $LABEL 2>/dev/null
+done
+for home in /Users/*; do
+  [ -f "$home/Library/Preferences/$LABEL.plist" ] || continue
+  sudo -u "$(basename "$home")" -H defaults delete $LABEL 2>/dev/null
+done
 echo "HandoffGuard removed."

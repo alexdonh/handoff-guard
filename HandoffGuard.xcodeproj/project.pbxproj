@@ -6,13 +6,8 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		F19E4B54B423A31EF9BBF539 /* uninstall.sh in Resources */ = {isa = PBXBuildFile; fileRef = 791C6CAC63B28548766F9888 /* uninstall.sh */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXFileReference section */
 		286A0A93F93FFAF21F0D66EF /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
-		791C6CAC63B28548766F9888 /* uninstall.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = uninstall.sh; sourceTree = "<group>"; };
 		7927AACB48FE4D16EC98FB97 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		847B1E918E1E7682C9B7D70A /* HandoffGuard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HandoffGuard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		92C4FF78930C5D4C8980DA1E /* HandoffGuardTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HandoffGuardTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -65,7 +60,6 @@
 				FADBFD2DCD8CAA3B12D41235 /* HandoffGuard */,
 				E7DDAD314173EC99DC42F5AC /* HandoffGuard/Core */,
 				5EC6F3E1F8857C936B3160D1 /* HandoffGuardTests */,
-				D45F24785D888DBFF9B536B9 /* scripts */,
 				1B8D644E381D95F4A37BF3DA /* Products */,
 			);
 			sourceTree = "<group>";
@@ -77,14 +71,6 @@
 				286A0A93F93FFAF21F0D66EF /* Release.xcconfig */,
 			);
 			path = Config;
-			sourceTree = "<group>";
-		};
-		D45F24785D888DBFF9B536B9 /* scripts */ = {
-			isa = PBXGroup;
-			children = (
-				791C6CAC63B28548766F9888 /* uninstall.sh */,
-			);
-			path = scripts;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -184,7 +170,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F19E4B54B423A31EF9BBF539 /* uninstall.sh in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -7,6 +7,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         guard ensureSingleInstance() else { return }
+        if !Setup.isAgent && !Setup.isInstalled {
+            // Set up or not, this copy quits: the LaunchAgent's copy takes over in every session.
+            _ = Setup.offerInstall()
+            NSApp.terminate(nil)
+            return
+        }
         switch guardian.availability {
         case .ok: break
         case .managed: Log.guardian.info("Handoff is managed by a profile; not changing it")
@@ -42,14 +48,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    /// A Finder launch next to the launchd copy would run two guardians.
-    /// Exit 0, so launchd's KeepAlive (crashes only) doesn't relaunch it.
+    /// Never two guardians in one session. The LaunchAgent's copy wins; any other copy exits 0,
+    /// which launchd's KeepAlive (crashes only) doesn't relaunch.
     private func ensureSingleInstance() -> Bool {
         let current = ProcessInfo.processInfo.processIdentifier
-        let other = NSWorkspace.shared.runningApplications.contains {
+        let others = NSWorkspace.shared.runningApplications.filter {
             $0.bundleIdentifier == Bundle.main.bundleIdentifier && $0.processIdentifier != current
         }
-        if other { NSApp.terminate(nil) }
-        return !other
+        if others.isEmpty { return true }
+        if Setup.isAgent {
+            others.forEach { $0.terminate() }
+            return true
+        }
+        NSApp.terminate(nil)
+        return false
     }
 }
