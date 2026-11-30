@@ -8,7 +8,7 @@ On macOS, these features tend to stop as soon as a second user logs in with Fast
 - When you come back to the screen, it puts your setting back exactly as it was and restarts the same services.
 - While you're at the screen, it changes nothing.
 
-It has no settings, uses no private APIs and no root daemon, and makes no network requests. Idle, it uses no CPU: it only wakes when users switch.
+It has no settings, uses no private APIs and no root daemon. Its only network request is a daily update check. Idle, it uses no CPU: it only wakes when users switch.
 
 Requires macOS 14 Sonoma or later.
 
@@ -22,7 +22,9 @@ That covers every user on the Mac, now and in the future: setup installs a Launc
 
 The app is signed with Developer ID and notarized by Apple.
 
-To update, replace the app in Applications. The new version starts at each user's next login.
+## Updates
+
+HandoffGuard checks for updates once a day using [Sparkle](https://sparkle-project.org), only in the session at the screen. **Check for Updates…** is also in the menu. After an update, the user who installed it runs the new version right away; other logged-in users get it at their next login.
 
 ## Menu
 
@@ -32,6 +34,7 @@ A small icon in the menu bar:
 - **Turn On Clipboard Sharing** shows up only if Universal Clipboard has been switched off behind your back (`ClipboardSharingEnabled = 0`).
 - **Pause Protection** puts your Handoff setting back and stops HandoffGuard for your user until you resume.
 - **Hide Menu Bar Icon**. Open HandoffGuard from Applications to bring it back.
+- **Check for Updates…**
 - **Uninstall HandoffGuard…** (see below).
 - **Quit for This Session**. It starts again at your next login.
 
@@ -82,6 +85,8 @@ scripts/release.sh 1.0.0          # bump version + build number, write CHANGELOG
 git push origin main v1.0.0       # CI builds, notarizes and publishes the DMG
 ```
 
+One-time setup: `build/dd/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_keys --account handoffguard` prints the public key; put it in `SU_PUBLIC_ED_KEY` in `Config/Base.xcconfig` (until then, updates are off). `generate_keys --account handoffguard -x sparkle.key` exports the private key for the `SPARKLE_ED_KEY` secret; delete the file afterwards and keep a backup of the key, or installed copies can never update again.
+
 Release notes come from the `## Unreleased` section of `CHANGELOG.md` if there is one. Otherwise they're generated from `feat:`/`fix:`/`perf:` commits since the last tag. `.github/workflows/release.yml` lists the secrets it needs. A manual run of that workflow is a dry run.
 
 ## Support
@@ -90,6 +95,10 @@ HandoffGuard is free and open source. If it's useful to you, you can support it:
 
 [![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/alexdonh)
 [![PayPal](https://img.shields.io/badge/PayPal-003087?logo=paypal&logoColor=white)](https://paypal.me/alexdonh)
+
+## Acknowledgements
+
+- [Sparkle](https://sparkle-project.org) for updates (MIT). Full notices in [Acknowledgements.txt](HandoffGuard/Resources/Acknowledgements.txt), also shown in the app's About window.
 
 ## License
 

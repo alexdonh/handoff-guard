@@ -2,7 +2,9 @@
 
 _Last updated: November 30, 2026_
 
-HandoffGuard makes no network requests. It has no account, analytics, telemetry, crash reporting, ads, update checks or cloud service.
+HandoffGuard has no account, analytics, telemetry, crash reporting, ads or cloud service.
+
+Its only network request is the daily update check: one HTTPS GET of `https://github.com/alexdonh/handoff-guard/releases/latest/download/appcast.xml`, made only by the session at the screen, plus the download when you install an update. Sparkle sends no system profile. GitHub sees your IP address, as with any download.
 
 ## What it changes
 

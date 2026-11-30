@@ -58,10 +58,18 @@ log stream --info --predicate 'process == "useractivityd" OR process == "sharing
 | --- | --- | --- | --- |
 | CPU, idle | 0.0% | `top -pid <pid> -stats pid,cpu,idlew -l 60 -s 60` | |
 | Idle wakeups | ≤ 1 per minute | `idlew` column, or Activity Monitor › Energy | |
-| Memory footprint | ≤ 15 MB (aim 10) | `footprint <pid>` | |
+| Memory footprint (includes Sparkle) | ≤ 15 MB (aim 10) | `footprint <pid>` | |
 | Work per switch | < 50 ms, within 1 s | the `yielded in … ms` / `restored in … ms` log line | |
 | Binary size | < 1 MB | `ls -lh HandoffGuard.app/Contents/MacOS/HandoffGuard` | 513 KB |
 | Energy Impact | 0 when idle | Activity Monitor › Energy | |
+
+## Updates
+
+Only provable once a second release exists: install release N, publish N+1, then:
+
+- [ ] The user at the screen gets the update alert within a day, or right away from **Check for Updates…**; a user in the background gets none.
+- [ ] After installing, that user's HandoffGuard runs the new version and still guards; other sessions keep working and pick it up at their next login.
+- [ ] A tampered DMG (bad signature) is rejected.
 
 ## Field trial
 

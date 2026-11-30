@@ -9,3 +9,4 @@ First public release.
 - One setup, with one admin password, covers every user on the Mac; no per-user setup.
 - Repair Handoff Now, clipboard sharing check, Pause Protection, and a hideable menu bar icon.
 - The uninstaller puts every user's Handoff setting back.
+- Automatic updates with Sparkle, from GitHub releases.
