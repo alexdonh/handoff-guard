@@ -5,17 +5,20 @@ final class FakePrefs: HandoffPrefsProtocol {
     var values: [String: Bool]
     var nonBool: Set<String> = []
     var forced: Set<String> = []
+    var calls: [String] = []
     init(_ values: [String: Bool] = [:]) { self.values = values }
 
     func read(_ key: String) -> PrefValue? {
+        calls.append("read")
         if nonBool.contains(key) { return nil }
         return values[key].map(PrefValue.bool) ?? .missing
     }
     func write(_ key: String, _ value: PrefValue) {
+        calls.append("write")
         if case .bool(let b) = value { values[key] = b } else { values[key] = nil }
     }
     func isForced(_ key: String) -> Bool { forced.contains(key) }
-    func synchronize() -> Bool { true }
+    func synchronize() -> Bool { calls.append("sync"); return true }
 }
 
 final class FakeServices: ServiceControlProtocol {
@@ -56,6 +59,16 @@ struct GuardianTests {
         #expect(store.state == .yielded)
         #expect(store.snapshot == [adv: .bool(true), rcv: .bool(true)])
         #expect(services.restarts == [Guardian.restartList])
+    }
+
+    /// A long-running process caches other apps' preferences; a stale snapshot would undo the user's choice.
+    @Test func freshPrefsBeforeSnapshotAndRestore() throws {
+        guardian.reconcile(onConsole: false)
+        let firstWrite = try #require(prefs.calls.firstIndex(of: "write"))
+        #expect(prefs.calls[..<firstWrite].suffix(3) == ["sync", "read", "read"])
+        prefs.calls = []
+        guardian.reconcile(onConsole: true)
+        #expect(prefs.calls.first == "sync")
     }
 
     @Test func yieldedInBackgroundDoesNothing() {

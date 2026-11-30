@@ -61,6 +61,7 @@ final class Guardian {
     func repair() { services.restart(Self.repairList) }
 
     private func yield() {
+        prefs.synchronize()   // drop this process's cached copy: the user may have toggled Handoff since launch
         var snapshot: [String: PrefValue] = [:]
         for key in Self.keys { snapshot[key] = prefs.read(key) ?? .missing }
         store.snapshot = snapshot
@@ -76,6 +77,7 @@ final class Guardian {
     }
 
     private func restore() {
+        prefs.synchronize()
         let snapshot = store.snapshot
         if snapshot == nil { Log.guardian.error("no snapshot; restoring system defaults") }
         for key in Self.keys {

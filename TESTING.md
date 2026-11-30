@@ -33,6 +33,7 @@ Checked on macOS 27.2 (2026-11-30): both keys present and `1`, `ClipboardSharing
 | [ ] | T2 | A on screen, B logs in with Fast User Switching | Within 1 s A is `yielded` with both keys `false`; B's keys unchanged; B's iPhone Safari page hands off to the Mac |
 | [ ] | T3 | Switch back from B to A | A is `active` with its original values; B is `yielded`; A's iPhone hands off; Universal Clipboard works both ways |
 | [ ] | T4 | A has Handoff off on purpose, then 5 switch cycles | A's keys are still `false`, state `active` on screen |
+| [ ] | T4b | With the agent running, A turns Handoff off in Settings, then switches away and back | A's Handoff is still off |
 | [ ] | T5 | A, B and C logged in; 10 switches within 30 s | Exactly one user `active` at the end; no log errors; ≤ 2 restarts per switch |
 | [ ] | T6 | `kill -9` B's agent while B is yielded | launchd restarts it within 30 s; B stays `yielded`; switching to B restores it |
 | [ ] | T7 | Reboot while B is yielded; B logs in first | B is restored at login |
