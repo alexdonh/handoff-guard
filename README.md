@@ -53,9 +53,9 @@ It puts every user's Handoff setting back first, including users who aren't logg
 
 ## How it works
 
-One small AppKit agent, started in every GUI session by a global LaunchAgent (`/Library/LaunchAgents/com.handoffguard.agent.plist`). It listens for `NSWorkspace` session notifications and checks whether its session is on the console. When it moves to the background, it writes `ActivityAdvertisingAllowed` and `ActivityReceivingAllowed` to `false` in the per-host `com.apple.coreservices.useractivityd` domain (what the System Settings toggle writes) and sends SIGTERM to that user's `useractivityd` and `sharingd`, which launchd relaunches. Its state is saved before anything changes, so a crash or reboot can't lose your setting.
+One small AppKit agent, started in every GUI session by a global LaunchAgent (`/Library/LaunchAgents/io.github.alexdonh.handoffguard.plist`). It listens for `NSWorkspace` session notifications and checks whether its session is on the console. When it moves to the background, it writes `ActivityAdvertisingAllowed` and `ActivityReceivingAllowed` to `false` in the per-host `com.apple.coreservices.useractivityd` domain (what the System Settings toggle writes) and sends SIGTERM to that user's `useractivityd` and `sharingd`, which launchd relaunches. Its state is saved before anything changes, so a crash or reboot can't lose your setting.
 
-`HandoffGuard --status` prints the current state as JSON. Logs: `log stream --predicate 'subsystem == "com.handoffguard.agent"'`.
+`HandoffGuard --status` prints the current state as JSON. Logs: `log stream --predicate 'subsystem == "io.github.alexdonh.handoffguard"'`.
 
 ## Build from source
 

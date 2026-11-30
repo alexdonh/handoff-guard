@@ -4,7 +4,7 @@
 //   CODE_SIGN_IDENTITY = Developer ID Application
 // Never change the bundle ID: the LaunchAgent label, its saved state and the log subsystem use it.
 
-HANDOFFGUARD_BUNDLE_ID = com.handoffguard.agent
+HANDOFFGUARD_BUNDLE_ID = io.github.alexdonh.handoffguard
 
 MARKETING_VERSION = 0.1.0
 CURRENT_PROJECT_VERSION = 1

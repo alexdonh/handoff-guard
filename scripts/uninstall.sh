@@ -8,7 +8,7 @@ if [ "$(id -u)" -ne 0 ]; then
   exit 1
 fi
 APP=/Applications/HandoffGuard.app/Contents/MacOS/HandoffGuard
-LABEL=com.handoffguard.agent
+LABEL=io.github.alexdonh.handoffguard
 
 if [ -x "$APP" ]; then
   # 1. Logged-in users: restore inside their own GUI session, then stop the agent.
@@ -29,5 +29,5 @@ fi
 # 3. Remove files.
 rm -f /Library/LaunchAgents/$LABEL.plist
 rm -rf /Applications/HandoffGuard.app
-pkgutil --forget com.handoffguard.pkg >/dev/null 2>&1
+pkgutil --forget io.github.alexdonh.handoffguard.pkg >/dev/null 2>&1
 echo "HandoffGuard removed."

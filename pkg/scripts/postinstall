@@ -1,8 +1,8 @@
 #!/bin/bash
 # Start the agent in every session that's already logged in, so nobody has to log out.
-PLIST=/Library/LaunchAgents/com.handoffguard.agent.plist
+PLIST=/Library/LaunchAgents/io.github.alexdonh.handoffguard.plist
 for uid in $(ps -axo uid=,comm= | awk '$2 ~ /loginwindow$/ && $1 != 0 {print $1}' | sort -u); do
-  launchctl bootout gui/"$uid"/com.handoffguard.agent 2>/dev/null
+  launchctl bootout gui/"$uid"/io.github.alexdonh.handoffguard 2>/dev/null
   launchctl bootstrap gui/"$uid" "$PLIST"
 done
 exit 0

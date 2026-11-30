@@ -48,7 +48,7 @@ T11, logged-out user C: if CFPreferences doesn't persist the restore without a s
 Watch live while testing:
 
 ```sh
-log stream --info --predicate 'subsystem == "com.handoffguard.agent"'
+log stream --info --predicate 'subsystem == "io.github.alexdonh.handoffguard"'
 log stream --info --predicate 'process == "useractivityd" OR process == "sharingd"' | grep -iE 'advert|pboard|handoff|activity'
 ```
 

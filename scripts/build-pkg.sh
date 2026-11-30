@@ -25,7 +25,7 @@ xcodebuild -project HandoffGuard.xcodeproj -scheme HandoffGuard -configuration R
 APP=build/dd/Build/Products/Release/HandoffGuard.app
 VERSION=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Contents/Info.plist")
 ditto "$APP" "$ROOT/Applications/HandoffGuard.app"
-install -m 644 pkg/com.handoffguard.agent.plist "$ROOT/Library/LaunchAgents/"
+install -m 644 pkg/io.github.alexdonh.handoffguard.plist "$ROOT/Library/LaunchAgents/"
 
 echo "==> pkg $VERSION"
 # Not relocatable: otherwise Installer "upgrades" any other copy with this bundle ID wherever it is,
@@ -34,7 +34,7 @@ codesign --verify --strict "$ROOT/Applications/HandoffGuard.app"
 pkgbuild --analyze --root "$ROOT" "$OUT/component.plist" >/dev/null
 plutil -replace 0.BundleIsRelocatable -bool NO "$OUT/component.plist"
 pkgbuild --root "$ROOT" --component-plist "$OUT/component.plist" --scripts pkg/scripts \
-  --identifier com.handoffguard.pkg --version "$VERSION" --install-location / "$OUT/component.pkg"
+  --identifier io.github.alexdonh.handoffguard.pkg --version "$VERSION" --install-location / "$OUT/component.pkg"
 
 PKG="$OUT/HandoffGuard-$VERSION.pkg"
 if [[ -z "${TEAM_ID:-}" ]]; then

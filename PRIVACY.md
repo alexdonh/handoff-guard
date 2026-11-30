@@ -14,7 +14,7 @@ Only for the user it runs as, and only while that user is in the background:
 
 ## What it stores
 
-`UserDefaults`, domain `com.handoffguard.agent`, in each user's own preferences:
+`UserDefaults`, domain `io.github.alexdonh.handoffguard`, in each user's own preferences:
 
 | Setting | What it is |
 | --- | --- |
@@ -25,4 +25,4 @@ Only for the user it runs as, and only while that user is in the background:
 
 ## Logs
 
-State changes and errors go to the unified log under `com.handoffguard.agent`. They contain no personal data beyond what macOS adds to every log entry.
+State changes and errors go to the unified log under `io.github.alexdonh.handoffguard`. They contain no personal data beyond what macOS adds to every log entry.
