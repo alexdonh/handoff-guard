@@ -196,8 +196,10 @@ struct GuardianTests {
 
 struct StateStoreTests {
     @Test func roundTripsToDefaults() throws {
-        let suite = "handoffguard.tests.\(UUID().uuidString)"
+        // One fixed suite: cfprefsd leaves the file behind, so a unique name per run piles them up.
+        let suite = "io.github.alexdonh.handoffguard.tests"
         let defaults = try #require(UserDefaults(suiteName: suite))
+        defaults.removePersistentDomain(forName: suite)
         defer { defaults.removePersistentDomain(forName: suite) }
 
         let store = StateStore(defaults: defaults)
