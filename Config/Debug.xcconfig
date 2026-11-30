@@ -4,3 +4,5 @@ SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG
 ONLY_ACTIVE_ARCH = YES
 DEBUG_INFORMATION_FORMAT = dwarf
 ENABLE_TESTABILITY = YES
+// Ad-hoc signing has no Team ID, so library validation would refuse the embedded Sparkle.
+ENABLE_HARDENED_RUNTIME = NO
