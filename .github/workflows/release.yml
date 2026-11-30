@@ -1,0 +1,126 @@
+# HandoffGuard release.
+#
+# A `v*` tag (pushed after scripts/release.sh) builds, signs and notarizes the pkg, then publishes
+# a GitHub Release with it. Prerelease tags (v1.2.0-beta.1) are marked prerelease and are not "latest".
+#
+# A manual run is a dry run: the same build, signing and notarization, uploaded as a workflow
+# artifact. Nothing is published.
+#
+# Secrets:
+#   DEVELOPER_ID_P12           base64 of a .p12 with the "Developer ID Application" AND
+#                              "Developer ID Installer" certs + private keys
+#   DEVELOPER_ID_P12_PASSWORD  its export password
+#   TEAM_ID                    Apple team ID
+#   NOTARY_KEY_P8              base64 of an App Store Connect API key (.p8), Developer role
+#   NOTARY_KEY_ID, NOTARY_ISSUER
+
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: latest-stable
+
+      - name: Derive the version
+        id: ver
+        run: |
+          set -euo pipefail
+          CFG="$(sed -n 's/^MARKETING_VERSION = //p' Config/Base.xcconfig)"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            V="${GITHUB_REF_NAME#v}"
+            if [ "$V" != "$CFG" ]; then
+              echo "::error::tag says $V but Config/Base.xcconfig has MARKETING_VERSION = $CFG; tag with scripts/release.sh"
+              exit 1
+            fi
+          else
+            V="$CFG"
+          fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - name: Extract release notes from CHANGELOG.md
+        id: notes
+        run: |
+          set -euo pipefail
+          NOTES="$RUNNER_TEMP/notes.md"
+          awk -v v="${{ steps.ver.outputs.version }}" '$1 == "##" && f {exit} f; $1 == "##" && $2 == v {f=1}' CHANGELOG.md \
+            | sed '/./,$!d' > "$NOTES"
+          grep -q '[^[:space:]]' "$NOTES" || echo "- Release v${{ steps.ver.outputs.version }}" > "$NOTES"
+          echo "file=$NOTES" >> "$GITHUB_OUTPUT"
+          cat "$NOTES"
+
+      - name: Install the signing certificates and key
+        env:
+          DEVELOPER_ID_P12: ${{ secrets.DEVELOPER_ID_P12 }}
+          DEVELOPER_ID_P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+          NOTARY_KEY_P8: ${{ secrets.NOTARY_KEY_P8 }}
+        run: |
+          set -euo pipefail
+          KC="$RUNNER_TEMP/signing.keychain-db"
+          PW="$(uuidgen)"
+          security create-keychain -p "$PW" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "$PW" "$KC"
+          echo "$DEVELOPER_ID_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -k "$KC" -P "$DEVELOPER_ID_P12_PASSWORD" -T /usr/bin/codesign -T /usr/bin/productbuild
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$PW" "$KC" >/dev/null
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/cert.p12"
+          echo "$NOTARY_KEY_P8" | base64 --decode > "$RUNNER_TEMP/notary.p8"
+
+      - name: Build, sign and notarize
+        env:
+          TEAM_ID: ${{ secrets.TEAM_ID }}
+          NOTARY_KEY_PATH: ${{ runner.temp }}/notary.p8
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER: ${{ secrets.NOTARY_ISSUER }}
+        run: scripts/build-pkg.sh
+
+      - name: Upload the build (dry run)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: HandoffGuard-${{ steps.ver.outputs.version }}
+          path: build/pkg/HandoffGuard-*.pkg
+
+      - name: Publish the GitHub Release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          V="${{ steps.ver.outputs.version }}"
+          PRE=""
+          case "$V" in *-*) PRE="--prerelease" ;; esac
+          # Edit-or-create plus --clobber makes re-running a tag idempotent.
+          if gh release view "v$V" >/dev/null 2>&1; then
+            gh release edit "v$V" --title "HandoffGuard $V" --notes-file "${{ steps.notes.outputs.file }}" $PRE
+          else
+            gh release create "v$V" --verify-tag --title "HandoffGuard $V" --notes-file "${{ steps.notes.outputs.file }}" $PRE
+          fi
+          # Version-less copy so README can link releases/latest/download/HandoffGuard.pkg.
+          cp "build/pkg/HandoffGuard-$V.pkg" build/pkg/HandoffGuard.pkg
+          gh release upload "v$V" "build/pkg/HandoffGuard-$V.pkg" build/pkg/HandoffGuard.pkg --clobber
+
+      - name: Remove the signing keychain and key
+        if: always()
+        run: |
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2>/dev/null || true
+          rm -f "$RUNNER_TEMP/notary.p8"
