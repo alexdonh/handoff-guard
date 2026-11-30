@@ -5,7 +5,7 @@
 #   sudo scripts/check.sh
 set -uo pipefail
 if [[ $EUID -ne 0 ]]; then echo "error: run with sudo" >&2; exit 1; fi
-APP=/Applications/HandoffGuard.app/Contents/MacOS/HandoffGuard
+APP="/Applications/Handoff Guard.app/Contents/MacOS/HandoffGuard"
 
 for uid in $(ps -axo uid=,comm= | awk '$2 ~ /loginwindow$/ && $1 != 0 {print $1}' | sort -u); do
   echo "==> $(id -un "$uid") (uid $uid)"

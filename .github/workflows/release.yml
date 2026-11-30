@@ -1,4 +1,4 @@
-# HandoffGuard release.
+# Handoff Guard release.
 #
 # A `v*` tag (pushed after scripts/release.sh) builds, signs and notarizes the DMG, then publishes
 # a GitHub Release with the DMG and appcast.xml. Installed copies read
@@ -120,9 +120,9 @@ jobs:
           case "$V" in *-*) PRE="--prerelease" ;; esac
           # Edit-or-create plus --clobber makes re-running a tag idempotent.
           if gh release view "v$V" >/dev/null 2>&1; then
-            gh release edit "v$V" --title "HandoffGuard $V" --notes-file "${{ steps.notes.outputs.file }}" $PRE
+            gh release edit "v$V" --title "Handoff Guard $V" --notes-file "${{ steps.notes.outputs.file }}" $PRE
           else
-            gh release create "v$V" --verify-tag --title "HandoffGuard $V" --notes-file "${{ steps.notes.outputs.file }}" $PRE
+            gh release create "v$V" --verify-tag --title "Handoff Guard $V" --notes-file "${{ steps.notes.outputs.file }}" $PRE
           fi
           # Version-less copy so README can link releases/latest/download/HandoffGuard.dmg.
           cp "build/release/updates/HandoffGuard-$V.dmg" build/release/updates/HandoffGuard.dmg

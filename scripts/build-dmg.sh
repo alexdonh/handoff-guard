@@ -17,7 +17,7 @@ cd "$(dirname "$0")/.."
 : "${TEAM_ID:?set TEAM_ID to your Apple team ID}"
 REPO=${GITHUB_REPO:-alexdonh/handoff-guard}
 OUT=build/release
-APP="$OUT/HandoffGuard.app"
+APP="$OUT/Handoff Guard.app"
 rm -rf "$OUT" && mkdir -p "$OUT/updates" "$OUT/dmg"
 
 notarize() {
@@ -61,7 +61,7 @@ xcrun stapler staple "$APP"
 echo "==> dmg"
 IDENTITY=$(codesign -dvv "$APP" 2>&1 | sed -n 's/^Authority=\(Developer ID Application:.*\)$/\1/p')
 DMG="$OUT/updates/HandoffGuard-$VERSION.dmg"
-ditto "$APP" "$OUT/dmg/HandoffGuard.app"
+ditto "$APP" "$OUT/dmg/Handoff Guard.app"
 ln -s /Applications "$OUT/dmg/Applications"
 # Window layout from scripts/dmg/layout.sh, once it has been run; it finds the background by volume name.
 if [[ -f scripts/dmg/DS_Store ]]; then
@@ -69,7 +69,7 @@ if [[ -f scripts/dmg/DS_Store ]]; then
   cp scripts/dmg/background.tiff "$OUT/dmg/.background/"
   cp scripts/dmg/DS_Store "$OUT/dmg/.DS_Store"
 fi
-hdiutil create -volname HandoffGuard -srcfolder "$OUT/dmg" -format UDZO -ov "$DMG"
+hdiutil create -volname "Handoff Guard" -srcfolder "$OUT/dmg" -format UDZO -ov "$DMG"
 codesign --sign "$IDENTITY" --timestamp "$DMG"
 notarize "$DMG"
 xcrun stapler staple "$DMG"

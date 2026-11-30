@@ -2,7 +2,7 @@
 
 _Last updated: November 30, 2026_
 
-HandoffGuard has no account, analytics, telemetry, crash reporting, ads or cloud service.
+Handoff Guard has no account, analytics, telemetry, crash reporting, ads or cloud service.
 
 Its only network request is the daily update check: one HTTPS GET of `https://github.com/alexdonh/handoff-guard/releases/latest/download/appcast.xml`, made only by the session at the screen, plus the download when you install an update. Sparkle sends no system profile. GitHub sees your IP address, as with any download.
 
@@ -20,8 +20,8 @@ Only for the user it runs as, and only while that user is in the background:
 
 | Setting | What it is |
 | --- | --- |
-| State | Whether this user's Handoff is currently turned off by HandoffGuard |
-| Snapshot | This user's two Handoff values from before HandoffGuard turned them off |
+| State | Whether this user's Handoff is currently turned off by Handoff Guard |
+| Snapshot | This user's two Handoff values from before Handoff Guard turned them off |
 | Paused | Whether you chose Pause Protection |
 | Icon hidden | Whether you hid the menu bar icon |
 

@@ -1,4 +1,4 @@
-HandoffGuard uses the following open source software.
+Handoff Guard uses the following open source software.
 
 
 ## Sparkle

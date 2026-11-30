@@ -1,14 +1,14 @@
 #!/bin/bash
-# Removes HandoffGuard. Every user's Handoff setting is put back before anything is removed.
+# Removes Handoff Guard. Every user's Handoff setting is put back before anything is removed.
 # Run as root by the menu's Uninstall item, or by hand:
 #
-#   sudo bash /Applications/HandoffGuard.app/Contents/Resources/uninstall.sh
+#   sudo bash "/Applications/Handoff Guard.app/Contents/Resources/uninstall.sh"
 set -u
 if [ "$(id -u)" -ne 0 ]; then
   echo "error: run with sudo" >&2
   exit 1
 fi
-APP=/Applications/HandoffGuard.app/Contents/MacOS/HandoffGuard
+APP="/Applications/Handoff Guard.app/Contents/MacOS/HandoffGuard"
 LABEL=io.github.alexdonh.handoffguard
 GUI_UIDS=$(ps -axo uid=,comm= | awk '$2 ~ /loginwindow$/ && $1 != 0 {print $1}' | sort -u)
 
@@ -29,7 +29,7 @@ fi
 
 # 3. Remove files, then stop the agents. Last, because stopping may end the app that started this.
 rm -f /Library/LaunchAgents/$LABEL.plist
-rm -rf /Applications/HandoffGuard.app
+rm -rf "/Applications/Handoff Guard.app"
 for uid in $GUI_UIDS; do
   launchctl bootout gui/"$uid"/$LABEL 2>/dev/null
   launchctl asuser "$uid" sudo -u "#$uid" defaults delete $LABEL 2>/dev/null
@@ -38,4 +38,4 @@ for home in /Users/*; do
   [ -f "$home/Library/Preferences/$LABEL.plist" ] || continue
   sudo -u "$(basename "$home")" -H defaults delete $LABEL 2>/dev/null
 done
-echo "HandoffGuard removed."
+echo "Handoff Guard removed."

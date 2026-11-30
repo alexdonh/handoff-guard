@@ -231,15 +231,17 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
+				EXECUTABLE_NAME = HandoffGuard;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HandoffGuard/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = HandoffGuard;
+				INFOPLIST_KEY_CFBundleDisplayName = "Handoff Guard";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Alex Do";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(HANDOFFGUARD_BUNDLE_ID)";
-				PRODUCT_NAME = HandoffGuard;
+				PRODUCT_MODULE_NAME = HandoffGuard;
+				PRODUCT_NAME = "Handoff Guard";
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 			};
 			name = Release;
@@ -285,15 +287,17 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
+				EXECUTABLE_NAME = HandoffGuard;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HandoffGuard/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = HandoffGuard;
+				INFOPLIST_KEY_CFBundleDisplayName = "Handoff Guard";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Alex Do";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(HANDOFFGUARD_BUNDLE_ID)";
-				PRODUCT_NAME = HandoffGuard;
+				PRODUCT_MODULE_NAME = HandoffGuard;
+				PRODUCT_NAME = "Handoff Guard";
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 			};
 			name = Debug;

@@ -6,7 +6,7 @@
 import AppKit
 
 let size = CGSize(width: 660, height: 400)
-let headline = "Drag HandoffGuard to Applications."
+let headline = "Drag Handoff Guard to Applications."
 
 func render(scale: CGFloat) -> NSBitmapImageRep {
     let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(size.width * scale),

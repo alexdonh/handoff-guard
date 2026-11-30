@@ -8,20 +8,20 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 WORK=$(mktemp -d)
-trap 'hdiutil detach "/Volumes/HandoffGuard" -quiet 2>/dev/null || true; rm -rf "$WORK"' EXIT
-mkdir -p "$WORK/src/HandoffGuard.app/Contents" "$WORK/src/.background"
+trap 'hdiutil detach "/Volumes/Handoff Guard" -quiet 2>/dev/null || true; rm -rf "$WORK"' EXIT
+mkdir -p "$WORK/src/Handoff Guard.app/Contents" "$WORK/src/.background"
 ln -s /Applications "$WORK/src/Applications"
 swift background.swift background.tiff
 cp background.tiff "$WORK/src/.background/"
 
-hdiutil detach /Volumes/HandoffGuard -quiet 2>/dev/null || true
-hdiutil create -volname HandoffGuard -srcfolder "$WORK/src" -format UDRW -ov "$WORK/layout.dmg" -quiet
+hdiutil detach "/Volumes/Handoff Guard" -quiet 2>/dev/null || true
+hdiutil create -volname "Handoff Guard" -srcfolder "$WORK/src" -format UDRW -ov "$WORK/layout.dmg" -quiet
 hdiutil attach "$WORK/layout.dmg" -quiet
 
 # Bounds include the title bar (32 pt), so the content area is 660×400.
 osascript <<'APPLESCRIPT'
 tell application "Finder"
-  tell disk "HandoffGuard"
+  tell disk "Handoff Guard"
     open
     set current view of container window to icon view
     set toolbar visible of container window to false
@@ -32,7 +32,7 @@ tell application "Finder"
     set icon size of opts to 128
     set text size of opts to 13
     set background picture of opts to file ".background:background.tiff"
-    set position of item "HandoffGuard.app" of container window to {170, 178}
+    set position of item "Handoff Guard.app" of container window to {170, 178}
     set position of item "Applications" of container window to {490, 178}
     update without registering applications
     delay 2
@@ -42,5 +42,5 @@ end tell
 APPLESCRIPT
 
 sync
-cp /Volumes/HandoffGuard/.DS_Store DS_Store
+cp "/Volumes/Handoff Guard/.DS_Store" DS_Store
 echo "Wrote scripts/dmg/background.tiff and scripts/dmg/DS_Store"

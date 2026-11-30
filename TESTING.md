@@ -6,7 +6,7 @@ For every test, run `sudo scripts/check.sh` before and after. It prints `--statu
 
 ## 0. Confirm the keys on this macOS
 
-Do this first on each new major macOS. HandoffGuard relies on these keys; if they changed, update `HandoffGuard/Core/HandoffPrefs.swift`.
+Do this first on each new major macOS. Handoff Guard relies on these keys; if they changed, update `HandoffGuard/Core/HandoffPrefs.swift`.
 
 - [ ] Toggling System Settings › General › AirDrop & Handoff › Allow Handoff flips both keys between 1 and 0:
 
@@ -41,7 +41,7 @@ Checked on macOS 27.2 (2026-11-30): both keys present and `1`, `ClipboardSharing
 | [ ] | T9 | Performance after 1 h idle, per session (table below) | Every limit met |
 | [ ] | T10 | 20 switches over a working day, then normal Handoff use | No Handoff or clipboard failures caused by multiple users |
 | [ ] | T11 | Uninstall from A's menu with A on screen, B logged in yielded, C logged out yielded | All three users have their pre-install keys; app, LaunchAgent and `io.github.alexdonh.handoffguard` defaults gone; no reboot |
-| [ ] | T12 | With A and B already logged in, A drags the app from the DMG and runs setup | Both agents running without anyone logging out; B yielded within seconds; only one HandoffGuard per session |
+| [ ] | T12 | With A and B already logged in, A drags the app from the DMG and runs setup | Both agents running without anyone logging out; B yielded within seconds; only one Handoff Guard per session |
 
 T11, logged-out user C: if CFPreferences doesn't persist the restore without a session, fall back to `/usr/libexec/PlistBuddy` as C on `~/Library/Preferences/ByHost/com.apple.coreservices.useractivityd.<HardwareUUID>.plist`, using the saved snapshot.
 
@@ -60,7 +60,7 @@ log stream --info --predicate 'process == "useractivityd" OR process == "sharing
 | Idle wakeups | ≤ 1 per minute | `idlew` column, or Activity Monitor › Energy | |
 | Memory footprint (includes Sparkle) | ≤ 15 MB (aim 10) | `footprint <pid>` | |
 | Work per switch | < 50 ms, within 1 s | the `yielded in … ms` / `restored in … ms` log line | |
-| Binary size | < 1 MB | `ls -lh HandoffGuard.app/Contents/MacOS/HandoffGuard` | 513 KB |
+| Binary size | < 1 MB | `ls -lh "Handoff Guard.app/Contents/MacOS/Handoff Guard"` | 513 KB |
 | Energy Impact | 0 when idle | Activity Monitor › Energy | |
 
 ## Updates
@@ -68,7 +68,7 @@ log stream --info --predicate 'process == "useractivityd" OR process == "sharing
 Only provable once a second release exists: install release N, publish N+1, then:
 
 - [ ] The user at the screen gets the update alert within a day, or right away from **Check for Updates…**; a user in the background gets none.
-- [ ] After installing, that user's HandoffGuard runs the new version and still guards; other sessions keep working and pick it up at their next login.
+- [ ] After installing, that user's Handoff Guard runs the new version and still guards; other sessions keep working and pick it up at their next login.
 - [ ] A tampered DMG (bad signature) is rejected.
 
 ## Field trial

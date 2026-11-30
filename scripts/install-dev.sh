@@ -4,12 +4,14 @@
 # Undo: menu › Uninstall HandoffGuard…, or sudo bash HandoffGuard/Resources/uninstall.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Ad-hoc signing has no Team ID, so hardened runtime's library validation would refuse Sparkle.
 xcodebuild -project HandoffGuard.xcodeproj -scheme HandoffGuard -configuration Release \
-  -derivedDataPath build/dd build -quiet
-rm -rf /Applications/HandoffGuard.app
-ditto build/dd/Build/Products/Release/HandoffGuard.app /Applications/HandoffGuard.app
+  -derivedDataPath build/dd ENABLE_HARDENED_RUNTIME=NO build -quiet
+APP="/Applications/Handoff Guard.app"
+rm -rf "$APP"
+ditto "build/dd/Build/Products/Release/Handoff Guard.app" "$APP"
 if [[ -f /Library/LaunchAgents/io.github.alexdonh.handoffguard.plist ]]; then
-  sudo bash /Applications/HandoffGuard.app/Contents/Resources/install.sh
+  sudo bash "$APP/Contents/Resources/install.sh"
 else
-  open /Applications/HandoffGuard.app
+  open "$APP"
 fi

@@ -44,7 +44,7 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         image.isTemplate = true
         image.size = NSSize(width: 18, height: 18)
         button.image = image
-        button.setAccessibilityLabel("HandoffGuard: \(statusLine)")
+        button.setAccessibilityLabel("Handoff Guard: \(statusLine)")
     }
 
     private var needsAttention: Bool {
@@ -82,11 +82,11 @@ final class StatusMenu: NSObject, NSMenuDelegate {
                           #selector(togglePause), symbol: "pause.circle"))
         menu.addItem(item(String(localized: "Hide Menu Bar Icon"), #selector(hideIcon)))
         menu.addItem(.separator())
-        menu.addItem(item(String(localized: "About HandoffGuard"), #selector(about)))
+        menu.addItem(item(String(localized: "About Handoff Guard"), #selector(about)))
         let update = item(String(localized: "Check for Updates…"), #selector(checkForUpdates))
         update.isEnabled = updater.isConfigured
         menu.addItem(update)
-        menu.addItem(item(String(localized: "Uninstall HandoffGuard…"), #selector(uninstall)))
+        menu.addItem(item(String(localized: "Uninstall Handoff Guard…"), #selector(uninstall)))
         menu.addItem(item(String(localized: "Quit for This Session"), #selector(quit), symbol: "power"))
     }
 

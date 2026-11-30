@@ -8,9 +8,9 @@ Only the latest release gets security fixes.
 
 Please **don't open a public issue** for a security problem.
 
-Report it privately through [GitHub Security Advisories](https://github.com/alexdonh/handoff-guard/security/advisories/new). Include the HandoffGuard and macOS versions, steps to reproduce, and what an attacker gains. You'll get a reply within 7 days.
+Report it privately through [GitHub Security Advisories](https://github.com/alexdonh/handoff-guard/security/advisories/new). Include the Handoff Guard and macOS versions, steps to reproduce, and what an attacker gains. You'll get a reply within 7 days.
 
-## How HandoffGuard is built
+## How Handoff Guard is built
 
 - The agent runs as each logged-in user, never as root. It changes only that user's own Handoff preferences and signals only that user's own processes.
 - No private APIs and no entitlements. The only network access is the update check. It isn't sandboxed because it writes another app's preference domain; it uses the hardened runtime.
