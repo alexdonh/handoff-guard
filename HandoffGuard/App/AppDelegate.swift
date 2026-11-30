@@ -1,0 +1,46 @@
+import AppKit
+
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    let guardian = Guardian(prefs: HandoffPrefs(), services: ServiceControl(), store: StateStore())
+    private var monitor: SessionMonitor?
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        guard ensureSingleInstance() else { return }
+        switch guardian.availability {
+        case .ok: break
+        case .managed: Log.guardian.info("Handoff is managed by a profile; not changing it")
+        case .unsupported: Log.guardian.error("Handoff keys aren't booleans on this macOS; not changing them")
+        }
+        monitor = SessionMonitor { [weak self] in self?.reconcile() }
+        reconcile()
+    }
+
+    func reconcile() {
+        let start = ContinuousClock.now
+        guard let action = guardian.reconcile(onConsole: SessionMonitor.isOnConsole) else { return }
+        let ms = (ContinuousClock.now - start) / .milliseconds(1)
+        Log.session.info("\(String(describing: action), privacy: .public) in \(ms, format: .fixed(precision: 1)) ms")
+        checkServicesCameBack()
+    }
+
+    /// launchd relaunches the services on demand; log once if that ever stops being true.
+    private func checkServicesCameBack() {
+        Task {
+            try? await Task.sleep(for: .seconds(3))
+            if ServiceControl().pids(named: Set(Guardian.restartList)).count < Guardian.restartList.count {
+                Log.guardian.error("not every restarted service came back after 3 s")
+            }
+        }
+    }
+
+    /// A Finder launch next to the launchd copy would run two guardians.
+    /// Exit 0, so launchd's KeepAlive (crashes only) doesn't relaunch it.
+    private func ensureSingleInstance() -> Bool {
+        let current = ProcessInfo.processInfo.processIdentifier
+        let other = NSWorkspace.shared.runningApplications.contains {
+            $0.bundleIdentifier == Bundle.main.bundleIdentifier && $0.processIdentifier != current
+        }
+        if other { NSApp.terminate(nil) }
+        return !other
+    }
+}
